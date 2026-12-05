@@ -214,8 +214,7 @@ Release notes:
 
 	1.0.1:
 	
-		This release updates the build to produce universal OSX
-		binaries (Intel and ARM).
+		Release with universal OSX binaries (Intel and ARM).
 
 	1.0.0:
 	

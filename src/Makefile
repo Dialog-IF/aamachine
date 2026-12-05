@@ -3,8 +3,15 @@ VER_MAJOR=1
 VER_MINOR=0
 CC		= gcc
 CFLAGS		+= -Wall -O3 -DVERSION=\"$(VERSION)\" -DVER_MAJOR=$(VER_MAJOR) -DVER_MINOR=$(VER_MINOR)
-ifeq ($(shell uname -s),Darwin)
-CFLAGS		+= -arch x86_64 -arch arm64
+
+ifeq ($(OS),Windows_NT)
+	OS_ACTUAL	:= Windows
+else
+	OS_ACTUAL	:= $(shell uname -s)
+endif
+
+ifeq ($(OS_ACTUAL),Darwin)
+	CFLAGS	+= -arch x86_64 -arch arm64
 endif
 MINGW32		= i686-w64-mingw32-gcc
 INSTALLDIR	= /usr/local/bin
