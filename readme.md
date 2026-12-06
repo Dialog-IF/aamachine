@@ -1,7 +1,7 @@
 # Å-Machine Specification and Tools
 
 [![Build](https://github.com/Dialog-IF/aamachine/actions/workflows/build.yml/badge.svg)](https://github.com/Dialog-IF/aamachine/actions/workflows/build.yml)
-[![NO AI](https://no-ai-badge.nuxy.dev/badge.svg)](https://github.com/nuxy/no-ai-badge#no-ai-badge)
+[![NO AI](https://raw.githubusercontent.com/nuxy/no-ai-badge/master/badge.svg)](https://github.com/nuxy/no-ai-badge#no-ai-badge)
 
 This archive contains version 1.1 of the Å-machine specification, and version
 1.1.0 of the tools and official interpreters.
