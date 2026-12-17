@@ -1707,7 +1707,9 @@ is nevertheless used by <<AUX_POP_LIST>>.
  	fail
  }
 
-TODO: explain this opcode!
+This opcode checks that the argument's memory address is in the AUX
+list, popping the list in the process. This opcode is usually emitted
+as part of a loop that uses the AUX stack as scratch space.
 
 [[AUX_POP_LIST_MATCH]]
 === AUX_POP_LIST_MATCH
@@ -1740,7 +1742,10 @@ TODO: explain this opcode!
 
  TOP = old_top	// return the heap memory that we used
 
-TODO: explain this opcode!
+This opcode checks that for every item in the list argument, it can
+unify with at least one item in the (popped) AUX list. Note that this
+doesn't check for a one-to-one correspondence, although it also works
+in that case.
 
 [[SPLIT_LIST]]
 === SPLIT_LIST
