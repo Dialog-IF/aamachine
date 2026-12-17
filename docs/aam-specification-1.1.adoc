@@ -3473,6 +3473,38 @@ A1 is the incoming parent.
  case3
  	...
 
+== Interpreter Optimisations
+
+These optimisations aren't required, but they allow for hefty
+computations at runtime that otherwise wouldn't be feasible.
+
+=== Flexible Heap Slots
+
+For lists and other heap references produced directly by the
+interpreter, extra semantic labelling is useful for reducing heap
+usage.
+
+If the interpreter is able to store arbitrarily-sized data per heap
+slot, then a new list (via <<LOAD_VAL>>, <<GET_INPUT>>,
+<<SPLIT_LIST>>, etc) can take up just one slot, with the destination
+storing a reference to it. With this approach, all pair-based
+operations must be equivalent (including head/tail unification in
+<<MAKE_PAIR>>).
+
+=== Garbage Collection (GC)
+
+When there are lots of intermediate results and variables left over on
+the main heap, they won't be reclaimed unless choicepoint restoration
+is used. Having the interpreter reclaim heap space automatically when
+close to the limit can make it easier on the story author.
+
+The GC roots consists of the heap references stored in the registers,
+environment frames, and choicepoint frames. Everything reachable at
+runtime is to be preserved, while the rest should be cleared.
+
+After the main heap is compacted, the unification trail also needs to
+have its references updated to the new slot locations.
+
 == Colophon
 
 This document was originally written by Linus Åkesson, and is now
