@@ -388,7 +388,7 @@ Data in the long-term storage area is organized into chunks:
 * `WORD`: Pointer to owner reference (index into random access area)
 * `WORD[n - 2]`: Serialized data
 
-These chunks can move around at runtime (see pseudocode for <<clear_longterm,`clear_longerm`>> below). When this happens, pointers are
+These chunks can move around at runtime (see pseudocode for <<clear_longterm,`clear_longterm`>> below). When this happens, pointers are
 updated in the random access area.
 
 === Env frame format
